@@ -1,0 +1,39 @@
+@startuml
+title Séquence - Login et navigation selon le rôle
+
+actor User
+participant LoginActivity
+participant UserRepository as UserRepo
+participant AppDatabase
+participant UserDao
+participant SessionManager
+participant AdministratorHomeActivity
+participant ChefHomeActivity
+participant WaiterHomeActivity
+
+User -> LoginActivity: Saisir username/password
+User -> LoginActivity: Cliquer sur "Login"
+
+LoginActivity -> UserRepo: login(username, password)
+UserRepo -> AppDatabase: getDatabase(context)
+AppDatabase --> UserRepo: instance
+UserRepo -> UserDao: login(username, password)
+UserDao --> UserRepo: User ou null
+UserRepo --> LoginActivity: User ou null
+
+alt Utilisateur valide
+    LoginActivity -> SessionManager: setCurrentUser(user)
+
+    alt role == ADMIN
+        LoginActivity -> AdministratorHomeActivity: startActivity()
+    else role == CHEF
+        LoginActivity -> ChefHomeActivity: startActivity()
+    else role == WAITER
+        LoginActivity -> WaiterHomeActivity: startActivity()
+    end
+
+else Identifiants_invalides
+    LoginActivity -> User: Afficher message d'erreur
+end
+
+@enduml

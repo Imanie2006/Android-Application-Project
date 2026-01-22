@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 🌄 Background image -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" />
+
+    <!-- 🌫 Semi-transparent dark overlay (40%) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <!-- 📄 Your real content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 🔹 Title -->
+            <TextView
+                android:id="@+id/tvAddRecipeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add a New Recipe"
+                android:textColor="@color/white_button"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp" />
+
+            <!-- 🔹 Recipe name -->
+            <TextView
+                android:id="@+id/tvRecipeNameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recipe name"
+                android:textColor="@color/white_button"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/etRecipeName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter recipe name"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/white_button"
+                android:layout_marginBottom="16dp" />
+
+            <!-- 🔹 Recipe description -->
+            <TextView
+                android:id="@+id/tvRecipeDescriptionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description"
+                android:textColor="@color/white_button"
+                android:textSize="16sp" />
+
+            <EditText
+                android:id="@+id/etRecipeDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter description"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/white_button"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 🔹 Save button -->
+            <Button
+                android:id="@+id/btnSaveRecipe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save Recipe"
+                android:textStyle="bold"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/red_background"
+                android:layout_marginTop="8dp" />
+
+            <!-- 🔹 Cancel button -->
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textStyle="bold"
+                android:backgroundTint="@android:color/darker_gray"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>

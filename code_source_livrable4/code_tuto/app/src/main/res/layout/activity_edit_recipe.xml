@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 🌄 Background Image -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/backgroung"
+        android:scaleType="centerCrop" />
+
+    <!-- 🌫 Semi-transparent dark overlay -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <!-- 📄 Actual Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Recipe title -->
+            <TextView
+                android:id="@+id/tvRecipeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recipe name"
+                android:textColor="@color/white_button"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Recipe image -->
+            <ImageView
+                android:id="@+id/imgRecipe"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:background="@color/blue"
+                android:layout_marginBottom="8dp"
+                android:contentDescription="Recipe image" />
+
+            <Button
+                android:id="@+id/btnManageImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Manage Image"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/red_background"
+                android:layout_marginBottom="16dp" />
+
+            <!-- No ingredient label -->
+            <TextView
+                android:id="@+id/tvNoIngredient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No ingredients yet."
+                android:textColor="@color/white_button"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <!-- Ingredient list -->
+            <ListView
+                android:id="@+id/lvIngredients"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@color/white_button"
+                android:dividerHeight="1dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Buttons section -->
+            <Button
+                android:id="@+id/btnAddIngredient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Ingredient"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/red_background"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnEditRecipe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Edit Recipe"
+                android:backgroundTint="@color/white_button"
+                android:textColor="@color/red_background"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnDeleteRecipe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Delete Recipe"
+                android:backgroundTint="@android:color/holo_red_dark"
+                android:textColor="@android:color/white"
+                android:layout_marginBottom="12dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>

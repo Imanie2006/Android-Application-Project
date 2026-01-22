@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 🌄 Background image -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/backgroung"
+        android:scaleType="centerCrop" />
+
+    <!-- 🌫 Dark overlay -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <!-- 📄 Foreground content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Elegant top title -->
+        <TextView
+            android:id="@+id/tvSummaryLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SALES SUMMARY"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:letterSpacing="0.05"
+            android:paddingBottom="18dp"
+            android:textColor="#FFFFFF" />
+
+        <!-- Rounded list background card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:background="@drawable/sales_list_background"
+            android:elevation="4dp"
+            android:clipToPadding="false">
+
+            <ListView
+                android:id="@+id/lvSalesSummary"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="12dp"
+                android:padding="8dp" />
+        </LinearLayout>
+
+        <!-- No sales message -->
+        <TextView
+            android:id="@+id/tvNoSales"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NO SALE YET"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center_horizontal"
+            android:visibility="gone"
+            android:textColor="#FFFFFFFF"
+            android:paddingTop="24dp" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,36 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+title Activité - Ajouter un ingrédient
+
+start
+:Ouvrir AddIngredientActivity;
+:Proposer le scan du code-barres OU la saisie manuelle;
+if (Scan code-barres ?) then (Oui)
+    :Scanner le code-barres;
+    :Chercher l'ingrédient dans la base locale (IngredientDao);
+    if (Trouvé ?) then (Oui)
+        :Pré-remplir les champs avec les données existantes;
+    else (Non)
+        :Interroger l'API OpenFoodFacts via NutritionRepository;
+        if (Réponse trouvée ?) then (Oui)
+            :Pré-remplir les infos produit et nutrition;
+        else (Non)
+            :Laisser les champs vides pour saisie manuelle;
+        endif
+    endif
+else (Non)
+    :Saisie manuelle de tous les champs;
+endif
+
+:Utilisateur confirme la création de l'ingrédient;
+if (Données correctes ?) then (Oui)
+    :Construire un objet Ingredient;
+    :Appeler IngredientDao.insert(ingredient);
+    :Afficher un message de confirmation;
+else (Non)
+    :Afficher les erreurs;
+endif
+
+stop
+@enduml

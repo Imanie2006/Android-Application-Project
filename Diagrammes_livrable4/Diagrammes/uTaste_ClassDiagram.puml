@@ -1,0 +1,213 @@
+@startuml
+title Diagramme de classes - uTaste (Entités, DAO, Repositories)
+
+package "Modèle (Entities)" {
+    class User {
+        +long id
+        +String firstName
+        +String lastName
+        +String username
+        +String password
+        +UserRole role
+        +String createdAt
+        +String updatedAt
+    }
+
+    enum UserRole {
+        ADMIN
+        CHEF
+        WAITER
+    }
+
+    class Recipe {
+        +long id
+        +String name
+        +String description
+        +String instructions
+        +String imageUri
+    }
+
+    class Ingredient {
+        +long id
+        +String name
+        +String brand
+        +String barcode
+        +double gramsPerPackage
+    }
+
+    class RecipeIngredient {
+        +long id
+        +long recipeId
+        +long ingredientId
+        +double gramsUsed
+    }
+
+    class NutritionFact {
+        +long id
+        +long ingredientId
+        +double energyKcal
+        +double protein
+        +double fat
+        +double carbs
+        +double sugar
+        +double salt
+    }
+
+    class Sale {
+        +long id
+        +long recipeId
+        +String waiterUsername
+        +int rating
+        +String comment
+        +String timestamp
+    }
+
+    class Rating {
+        +long id
+        +long recipeId
+        +int stars
+        +String comment
+        +String timestamp
+    }
+
+    class QrCode {
+        +long id
+        +String code
+        +Long ingredientId
+    }
+
+    class SalesSummary {
+        +long recipeId
+        +String recipeName
+        +int saleCount
+        +float averageRating
+    }
+}
+
+package "DAO (Room)" {
+    interface UserDao {
+        +insert(user: User)
+        +update(user: User)
+        +delete(user: User)
+        +getUserById(id: long): User
+        +getUserByUsername(username: String): User
+        +getAllUsers(): List<User>
+        +login(username: String, password: String): User
+        +getUsersByRole(role: UserRole): List<User>
+    }
+
+    interface RecipeDao {
+        +insert(recipe: Recipe)
+        +update(recipe: Recipe)
+        +delete(recipe: Recipe)
+        +getById(id: long): Recipe
+        +getAll(): List<Recipe>
+        +search(query: String): List<Recipe>
+    }
+
+    interface IngredientDao {
+        +insert(ingredient: Ingredient)
+        +update(ingredient: Ingredient)
+        +delete(ingredient: Ingredient)
+        +getById(id: long): Ingredient
+        +getByBarcode(barcode: String): Ingredient
+        +getAll(): List<Ingredient>
+    }
+
+    interface RecipeIngredientDao {
+        +insert(ri: RecipeIngredient)
+        +update(ri: RecipeIngredient)
+        +delete(ri: RecipeIngredient)
+        +getByRecipe(recipeId: long): List<RecipeIngredient>
+        +getByIngredient(ingredientId: long): List<RecipeIngredient>
+    }
+
+    interface NutritionFactDao {
+        +insert(fact: NutritionFact)
+        +update(fact: NutritionFact)
+        +getByIngredient(ingredientId: long): NutritionFact
+    }
+
+    interface SaleDao {
+        +insert(sale: Sale)
+        +getAll(): List<Sale>
+        +getByRecipe(recipeId: long): List<Sale>
+        +getSalesSummaryForAdmin(): List<SalesSummary>
+        +getSalesSummaryForWaiter(waiterUsername: String): List<SalesSummary>
+    }
+
+    interface RatingDao {
+        +insert(rating: Rating)
+        +getByRecipe(recipeId: long): List<Rating>
+    }
+
+    interface QrCodeDao {
+        +insert(qr: QrCode)
+        +delete(qr: QrCode)
+        +getAll(): List<QrCode>
+        +getById(id: long): QrCode
+    }
+}
+
+package "Repositories / Services" {
+    class RecipeRepository {
+        -AppDatabase db
+        +getAll(): List<Recipe>
+        +getById(id: long): Recipe
+        +insert(recipe: Recipe, onDone: Runnable)
+        +update(recipe: Recipe, onDone: Runnable)
+        +delete(recipe: Recipe, onDone: Runnable)
+    }
+
+    class SaleRepository {
+        -AppDatabase db
+        +insert(sale: Sale, onDone: Runnable)
+        +getSummaryForAdmin(callback)
+        +getSummaryForWaiter(waiterUsername: String, callback)
+    }
+
+    class NutritionRepository {
+        -IngredientDao ingredientDao
+        -NutritionFactDao nutritionFactDao
+        +getOrFetchNutrition(ingredient: Ingredient, callback)
+    }
+
+    class NutritionCalculator {
+        -IngredientDao ingredientDao
+        -RecipeIngredientDao recipeIngredientDao
+        -NutritionFactDao nutritionFactDao
+        +computeTotals(recipeId: long): Map<String, Double>
+    }
+}
+
+' Relations entités
+Recipe "1" o-- "*" RecipeIngredient
+Ingredient "1" o-- "*" RecipeIngredient
+Recipe "1" o-- "*" Rating
+Recipe "1" o-- "*" Sale
+User "1" o-- "*" Sale : waiter
+
+' DAO -> entités
+UserDao --> User
+RecipeDao --> Recipe
+IngredientDao --> Ingredient
+RecipeIngredientDao --> RecipeIngredient
+NutritionFactDao --> NutritionFact
+SaleDao --> Sale
+SaleDao --> SalesSummary
+RatingDao --> Rating
+QrCodeDao --> QrCode
+
+' Repositories -> DAO
+RecipeRepository --> RecipeDao
+RecipeRepository --> RecipeIngredientDao
+RecipeRepository --> IngredientDao
+RecipeRepository --> RatingDao
+SaleRepository --> SaleDao
+NutritionRepository --> IngredientDao
+NutritionRepository --> NutritionFactDao
+NutritionCalculator --> IngredientDao
+NutritionCalculator --> RecipeIngredientDao
+NutritionCalculator --> NutritionFactDao
+
+@enduml

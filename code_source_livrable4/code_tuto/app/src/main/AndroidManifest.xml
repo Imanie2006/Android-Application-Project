@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_IMAGES"
+        tools:ignore="ScopedStorage" />
+
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- Camera features -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.U_Taste"
+        tools:targetApi="34">
+
+        <!-- FileProvider -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Activities -->
+        <activity android:name=".CreateUserActivity" android:exported="false" />
+        <activity android:name=".UserDetailsActivity" android:exported="false" />
+        <activity android:name=".EditProfileActivity" android:exported="false" />
+
+        <activity android:name=".WaiterHomeActivity" android:exported="false" />
+        <activity android:name=".ChefHomeActivity" android:exported="false" />
+        <activity android:name=".AdministratorHomeActivity" android:exported="false" />
+
+        <activity android:name=".ManageUsersActivity" android:exported="false" />
+        <activity android:name=".AddIngredientActivity" android:exported="false" />
+        <activity android:name=".AddRecipeActivity" android:exported="false" />
+
+        <activity android:name=".RecipeListActivity" android:exported="false" />
+        <activity android:name=".RecipeDetailActivity" android:exported="false" />
+
+        <!-- Waiter pages -->
+        <activity android:name=".WaiterRecipeListActivity" android:exported="false" />
+        <activity android:name=".SalesReportChooserActivity" />
+        <activity android:name=".WaiterAddSaleActivity" android:exported="false" />
+        <activity android:name=".SalesSummaryActivity" android:exported="false" />
+        <activity android:name=".SalesDetailActivity" android:exported="false" />
+
+        <!-- ZXing scanner -->
+        <activity
+            android:name=".CaptureActivityPortrait"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+
+        <!-- Launcher -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

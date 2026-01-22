@@ -1,0 +1,31 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+title Activité - Login / Authentification
+
+start
+:Afficher l'écran LoginActivity;
+:Utilisateur saisit
+- nom d'utilisateur
+- mot de passe;
+:Cliquer sur "Se connecter";
+
+:LoginActivity appelle UserDao.login(username, password);
+
+if (Utilisateur trouvé ?) then (Oui)
+    :Récupérer l'objet User et son rôle;
+    :Enregistrer l'utilisateur dans SessionManager;
+    if (role == ADMIN) then (Admin)
+        :Naviguer vers AdministratorHomeActivity;
+    elseif (role == CHEF) then (Chef)
+        :Naviguer vers ChefHomeActivity;
+    else (Waiter)
+        :Naviguer vers WaiterHomeActivity;
+    endif
+else (Non)
+    :Afficher un message "identifiants invalides";
+    :Rester sur l'écran de login;
+endif
+
+stop
+@enduml

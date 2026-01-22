@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 🌄 Background image -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" />
+
+    <!-- 🌫 Semi-transparent overlay -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000" />
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search recipes..."
+        android:padding="12dp"
+        android:textColor="@android:color/black"
+        android:textColorHint="#66000000"
+        android:background="@drawable/edittext_white_redborder"
+        android:layout_marginBottom="12dp" />
+
+
+
+
+    <!-- 📄 Foreground content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvRecipeListTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recipes"
+            android:textColor="@color/white_button"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- List of recipes -->
+        <ListView
+            android:id="@+id/lvRecipes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@color/white_button"
+            android:dividerHeight="1dp" />
+
+        <!-- Add recipe button -->
+        <Button
+            android:id="@+id/btnAddRecipe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Recipe"
+            android:backgroundTint="@color/white_button"
+            android:textColor="@color/red_background"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:padding="10dp" />
+
+    </LinearLayout>
+
+</FrameLayout>

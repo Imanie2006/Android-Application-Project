@@ -1,0 +1,26 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+title Activité - Navigation selon le rôle (chef, serveur, admin)
+
+start
+:Utilisateur s'authentifie (LoginActivity);
+:UserDao.login(...) retourne un User;
+
+:SessionManager enregistre le User courant;
+if (role == ADMIN) then (Admin)
+    :Afficher AdministratorHomeActivity;
+    :Proposer la gestion des utilisateurs,
+    rapports de ventes, etc.;
+elseif (role == CHEF) then (Chef)
+    :Afficher ChefHomeActivity;
+    :Proposer la gestion des recettes,
+    des ingrédients et des valeurs nutritionnelles;
+else (Waiter)
+    :Afficher WaiterHomeActivity;
+    :Proposer la consultation de recettes
+    et l'enregistrement des ventes;
+endif
+
+stop
+@enduml

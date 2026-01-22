@@ -1,0 +1,23 @@
+@startuml
+title Séquence - Serveur enregistre une vente
+
+actor Waiter
+participant WaiterAddSaleActivity
+participant SaleRepository
+participant AppDatabase
+participant SaleDao
+
+Waiter -> WaiterAddSaleActivity: Choisir une recette
+Waiter -> WaiterAddSaleActivity: Saisir rating/commentaire
+Waiter -> WaiterAddSaleActivity: Cliquer sur "Enregistrer"
+
+WaiterAddSaleActivity -> SaleRepository: insert(sale, onDone)
+SaleRepository -> AppDatabase: getDatabase(context)
+AppDatabase --> SaleRepository: instance
+SaleRepository -> SaleDao: insert(sale)
+SaleDao --> SaleRepository: ok
+SaleRepository --> WaiterAddSaleActivity: onDone.run()
+
+WaiterAddSaleActivity -> Waiter: Afficher confirmation
+
+@enduml

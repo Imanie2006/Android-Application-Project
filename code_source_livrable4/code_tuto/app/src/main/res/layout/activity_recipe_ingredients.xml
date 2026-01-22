@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/red_background"
+    android:padding="24dp">
+
+    <!-- 🔹 Titre de la page -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ingredients of the Recipe"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="@color/white_button"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 🔹 Message affiché s’il n’y a aucun ingrédient -->
+    <TextView
+        android:id="@+id/tvNoIngredient"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No ingredient added yet"
+        android:textColor="@color/white_button"
+        android:textSize="18sp"
+        android:textStyle="italic"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 🔹 Liste des ingrédients -->
+    <ListView
+        android:id="@+id/lvRecipeIngredients"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/white_button"
+        android:dividerHeight="1dp"
+        android:visibility="visible" />
+
+    <!-- 🔹 Bouton pour ajouter un ingrédient -->
+    <Button
+        android:id="@+id/btnAddIngredient"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Ingredient"
+        android:textColor="@color/red_background"
+        android:backgroundTint="@color/white_button"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:padding="10dp" />
+
+</LinearLayout>

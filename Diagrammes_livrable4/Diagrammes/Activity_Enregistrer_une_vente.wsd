@@ -1,0 +1,27 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+title Activité - Enregistrer une vente
+
+start
+:Ouvrir WaiterAddSaleActivity;
+:Waiter sélectionne une recette dans la liste;
+:Waiter saisit éventuellement une note (rating) et un commentaire;
+:Cliquer sur "Enregistrer la vente";
+
+:Construire un objet Sale
+- recipeId
+- waiterUsername
+- rating
+- comment
+- timestamp;
+
+:Appeler SaleRepository.insert(sale);
+:SaleRepository appelle SaleDao.insert(sale);
+:Vente persistée en base;
+
+:Afficher un message de succès;
+:Revenir à l'écran d'accueil du serveur;
+
+stop
+@enduml

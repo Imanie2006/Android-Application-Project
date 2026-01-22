@@ -1,0 +1,33 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+
+' =========================
+' 1) Ajouter une recette
+' =========================
+title Activité - Ajouter une recette
+
+start
+:Ouvrir AddRecipeActivity;
+:Afficher le formulaire de création de recette;
+:Utilisateur (Chef) saisit
+- nom
+- description
+- instructions
+- image éventuelle;
+:Chef valide le formulaire;
+
+if (Champs valides ?) then (Oui)
+    :Construire un objet Recipe;
+    :Appeler RecipeRepository.insert(recipe);
+    :RecipeRepository appelle RecipeDao.insert(recipe);
+    :Recette enregistrée en base;
+    :Afficher un message de succès;
+    :Revenir à la liste des recettes;
+else (Non)
+    :Afficher les messages d'erreur de validation;
+    :Rester sur le formulaire;
+endif
+
+stop
+@enduml

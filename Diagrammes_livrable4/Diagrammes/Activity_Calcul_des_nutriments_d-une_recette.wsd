@@ -1,0 +1,28 @@
+@startuml
+skinparam activityStyle rounded
+skinparam shadowing false
+title Activité - Calcul des nutriments d'une recette
+
+start
+:Déclencher le calcul nutritionnel
+(depuis RecipeDetailsActivity par exemple);
+:RecipeDetailsActivity appelle NutritionCalculator.computeTotals(recipeId);
+
+:NutritionCalculator récupère
+les RecipeIngredient de la recette
+via RecipeIngredientDao;
+
+:Pour chaque RecipeIngredient,
+charger l'Ingredient via IngredientDao;
+:Pour chaque Ingredient,
+charger ou récupérer NutritionFact via NutritionFactDao;
+
+:Calculer les totaux
+(énergie, protéines, lipides, glucides, etc.)
+en fonction des grammes utilisés;
+
+:Retourner une map de valeurs nutritionnelles totales;
+:Afficher les informations nutritionnelles dans l'UI;
+
+stop
+@enduml

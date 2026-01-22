@@ -1,0 +1,23 @@
+@startuml
+title Séquence - Chef ajoute une recette
+
+actor Chef
+participant AddRecipeActivity
+participant RecipeRepository
+participant AppDatabase
+participant RecipeDao
+
+Chef -> AddRecipeActivity: Saisir les infos de la recette
+Chef -> AddRecipeActivity: Cliquer sur "Enregistrer"
+
+AddRecipeActivity -> RecipeRepository: insert(recipe, onDone)
+RecipeRepository -> AppDatabase: getDatabase(context)
+AppDatabase --> RecipeRepository: instance
+RecipeRepository -> RecipeDao: insert(recipe)
+RecipeDao --> RecipeRepository: id généré
+RecipeRepository --> AddRecipeActivity: onDone.run()
+
+AddRecipeActivity -> Chef: Afficher message de succès
+AddRecipeActivity -> Chef: Revenir à la liste
+
+@enduml

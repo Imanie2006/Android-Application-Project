@@ -1,0 +1,58 @@
+@startuml
+title Diagramme de déploiement - uTaste (Livrable 4)
+
+' Style facultatif pour un rendu propre
+skinparam shadowing true
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam rectangleStyle roundcorner
+skinparam packageStyle rectangle
+
+node "Android Device\n(Smartphone)" as device {
+
+    node "uTaste App (APK)" as app {
+
+        node "Presentation Layer\n(Activities)" as activities {
+            artifact "LoginActivity" as login
+            artifact "AdministratorHomeActivity" as adminHome
+            artifact "ChefHomeActivity" as chefHome
+            artifact "WaiterHomeActivity" as waiterHome
+            artifact "AddRecipeActivity" as addRecipe
+            artifact "AddSaleActivity" as addSale
+            artifact "ScanIngredientActivity" as scanIngredient
+        }
+
+        node "Business Layer\n(Repository / Managers)" as business {
+            artifact "UserRepository" as userRepo
+            artifact "RecipeRepository" as recipeRepo
+            artifact "SaleRepository" as saleRepo
+            artifact "IngredientRepository" as ingredientRepo
+            artifact "SessionManager" as sessionManager
+            artifact "NutritionCalculator" as calc
+        }
+
+        node "Persistence Layer\n(Room + DAO)" as persistence {
+            artifact "AppDatabase (Room)" as roomDb
+            artifact "UserDao" as userDao
+            artifact "RecipeDao" as recipeDao
+            artifact "SaleDao" as saleDao
+            artifact "IngredientDao" as ingredientDao
+            artifact "NutritionFactDao" as nutritionDao
+        }
+    }
+
+    database "SQLite DB\n(Local - Room)" as localDB
+}
+
+node "External Server\n(OpenFoodFacts API)" as offServer {
+    artifact "API REST\n(HTTP/JSON)" as restApi
+}
+
+' Dependencies
+activities --> business : App logic
+business --> persistence : DAO calls
+persistence --> localDB : SQLite access
+
+scanIngredient --> restApi : GET /api/v1/product\n(JSON response)
+
+@enduml
